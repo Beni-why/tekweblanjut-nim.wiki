@@ -1,11 +1,19 @@
-pertama kita membuat folder buku-alamat melalui command line(cmd) dengan perintah ng new buku-alamat,nama folder tidak boleh mengunakan garis bawah.kemudian akan muncul Would you like to add Angular routing? (y/N). maka selanjutnya ketik y kemudian enter.
+pertama kita membuat folder buku-alamat melalui command line(cmd) dengan perintah ng new buku-alamat,nama folder tidak boleh mengunakan garis bawah.kemudian akan muncul Would you like to add Angular routing? (y/N). maka selanjutnya ketik y kemudian enter.kemudian pilih css kemudian enter lagi.seperti gambar berikut:
 ![1](https://user-images.githubusercontent.com/62318591/78795454-3f9ad100-79df-11ea-9029-346a32c7c542.PNG)
+kemudian masuk kedalam folder aplikasi Angular tulislah perintah ng serve seperti pada gambar berikut,apabila proses sukses maka akn muncul compiled succerssfully.
 ![2](https://user-images.githubusercontent.com/62318591/78795460-40336780-79df-11ea-89b2-305a605bdb53.PNG)
+selanjutnya memasang template dengan perintah ng add @angular/material,kemudian pilih sesuai keinginan template yang ingin di gunakan:
 ![3](https://user-images.githubusercontent.com/62318591/78795464-41649480-79df-11ea-996c-244c8349900e.PNG)
+Memasukkan modul komponen Material Desain kedalam modul app.module.ts
+Buka file app.module.ts dan tambahkan import {MatToolbarModule} from '@angular/material/toolbar'; dan MatToolbarModule seperti pada kode program berikut:
 ![4](https://user-images.githubusercontent.com/62318591/78795469-41fd2b00-79df-11ea-9a78-28fa548ba173.PNG)
+selanjutnya buka app.component.html kemudian tambah kode program seperti berikut,tampilan ini di gunakan untuk mengubah tampilan utama pada web buku alamat.
 ![5](https://user-images.githubusercontent.com/62318591/78795470-432e5800-79df-11ea-9d74-1f9d03369c00.PNG)
+selanjutnya membuat toolbar yaitu kita akan menambahkan tombol buat alamat.pertama buka app.component.css kemudian tambahkan kode program berikut:
 ![6](https://user-images.githubusercontent.com/62318591/78795472-43c6ee80-79df-11ea-9d2b-406ba4d5e17d.PNG)
+pada app.module.ts tambahkan import {MatButtonModule} from '@angular/material/button'; dan MatButtonModule, seperti pada gambar:
 ![7](https://user-images.githubusercontent.com/62318591/78795475-445f8500-79df-11ea-9a8e-8f778803fc6c.PNG)
+kemudian buka app.component.html kemudian tambahkan kode program seperti berikut ini:
 ![8](https://user-images.githubusercontent.com/62318591/78795479-4590b200-79df-11ea-899d-f704dd91073b.PNG)
 ![9](https://user-images.githubusercontent.com/62318591/78795482-46294880-79df-11ea-823a-6e1b5c3ddc35.PNG)
 ![10](https://user-images.githubusercontent.com/62318591/78795487-475a7580-79df-11ea-9346-e8254cf6c56f.PNG)
