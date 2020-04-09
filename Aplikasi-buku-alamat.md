@@ -12,9 +12,11 @@ Buka file app.module.ts dan tambahkan import {MatToolbarModule} from '@angular/m
 ![4](https://user-images.githubusercontent.com/62318591/78795469-41fd2b00-79df-11ea-9a78-28fa548ba173.PNG)
 
 selanjutnya buka app.component.html kemudian tambah kode program seperti berikut,tampilan ini di gunakan untuk mengubah tampilan utama pada web buku alamat.
+
 ![5](https://user-images.githubusercontent.com/62318591/78795470-432e5800-79df-11ea-9d74-1f9d03369c00.PNG)
 
 selanjutnya membuat toolbar yaitu kita akan menambahkan tombol buat alamat.pertama buka app.component.css kemudian tambahkan kode program berikut:
+
 ![6](https://user-images.githubusercontent.com/62318591/78795472-43c6ee80-79df-11ea-9d2b-406ba4d5e17d.PNG)
 
 pada app.module.ts tambahkan import {MatButtonModule} from '@angular/material/button'; dan MatButtonModule, seperti pada gambar:
