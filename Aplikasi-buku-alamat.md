@@ -1,4 +1,4 @@
-
+pertama kita membuat folder buku-alamat melalui command line(cmd) dengan perintah ng new buku-alamat,nama folder tidak boleh mengunakan garis bawah.kemudian akan muncul Would you like to add Angular routing? (y/N). maka selanjutnya ketik y kemudian enter.
 ![1](https://user-images.githubusercontent.com/62318591/78795454-3f9ad100-79df-11ea-9029-346a32c7c542.PNG)
 ![2](https://user-images.githubusercontent.com/62318591/78795460-40336780-79df-11ea-89b2-305a605bdb53.PNG)
 ![3](https://user-images.githubusercontent.com/62318591/78795464-41649480-79df-11ea-996c-244c8349900e.PNG)
