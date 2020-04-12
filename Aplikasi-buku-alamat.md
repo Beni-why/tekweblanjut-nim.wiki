@@ -217,15 +217,48 @@ buatAlamat()
     });
   }
 
+Menampilkan Data
+Tahap ini kita akan menampilkan detail data yang tersimpan. Pada tahap sebelumnya kita sudah membuat dialog untuk menampilkan data. Kita akan melakukan modifikasi kode agar data yang ditampilkan merupakan data yang sebenarnya. Ikuti langkah berikut:
+
+Pertama, sesuaiakan trigger pada tombol yang membuka dialog detail data pada file app.component.html.
+
 ![40](https://user-images.githubusercontent.com/62318591/78795596-60632680-79df-11ea-9792-7eddfcf6e420.PNG)
 
+Membuka detail alamat dieksekusi oleh perintah (click)="detailAlamat(item)". Parameter item merupakan object yang didalamnya terdapat data-data alamat (nama, email, hp, dll).
+
+Kedua, buka file app.component.ts dan sesuaikan kode dengan kode berikut:
 
 ![41](https://user-images.githubusercontent.com/62318591/78795415-36a9ff80-79df-11ea-801b-600bc5b66375.PNG)
+
+Atribut data:item pada object dialogRef akan mengirimkan data item ke komponen dialog detail data.
+Ketiga, buka file detail-alamat.component.ts dan sesuaikan kode menjadi seperti berikut:
+
 ![42](https://user-images.githubusercontent.com/62318591/78795421-390c5980-79df-11ea-8e58-db8fb93e09a3.PNG)
+
+Object data : any merupakan variabel yang dapat dibaca pada komponen HTML.
+Keempat, buka file detail-alamat.component.html dan sesuaikan kode menjadi seperti berikut ini:
+
 ![43](https://user-images.githubusercontent.com/62318591/78795428-39a4f000-79df-11ea-88df-97cfa5d028b5.PNG)
+
+{{data.nama}} akan menampilkan variabel nama yang diperoleh dari list data. Nama atribut pada objek data merupakan nama atribut yang ada pada database.
+
+Memperbarui Data
+Untuk memperbarui data, kita akan menggunakan desain UI yang sama dengan fungsi penambahan data. Kita akan melakukan modifikasi pada file tambah-alamat.component.ts sehingga dapat berfungsi juga untuk melakukan pembaruan data. Lakukan langkah berikut:
+
+Pertama, buka file app.component.html dan pastikan tombol Edit Data sudah memuat perintah untuk membuka dialog, dilengkapi dengan parameter item (editAlamat(item)).
+
 ![44](https://user-images.githubusercontent.com/62318591/78795433-3a3d8680-79df-11ea-9584-108e56262d9b.PNG)
+
+Kedua, sesuaikan kode pada app.component.ts sehingga fungsi untuk menampilkan dialog formulir menjadi seperti berikut:
+
 ![45](https://user-images.githubusercontent.com/62318591/78795437-3b6eb380-79df-11ea-9c44-78a8ad6be35e.PNG)
+
+Ketiga, sesuaikan file tambah-alamat.component.ts menjadi seperti di bawah ini:
+
 ![46](https://user-images.githubusercontent.com/62318591/78795439-3c074a00-79df-11ea-8414-a0f0f1b6dd11.PNG)
+
+Variabel data akan diisi oleh data detail alamat jika nilai variabel itemData bernilai null. Kita juga perlu melakukan modifikasi juga terhadap file app.component.ts untuk fungsi buatAlamat() agar fungsi simpan(data) memiliki dua fungsi yakni menambahkan data baru atau memperbarui data yang sudah ada. Sesuaikan kode pada app.component.ts menjadi seperti berikut ini:
+
 ![47](https://user-images.githubusercontent.com/62318591/78795441-3c9fe080-79df-11ea-9043-6d675f2b938c.PNG)
 ![48](https://user-images.githubusercontent.com/62318591/78795444-3d387700-79df-11ea-84f8-b3ab61b7e7c2.PNG)
 ![49](https://user-images.githubusercontent.com/62318591/78795448-3e69a400-79df-11ea-8b5e-dc57143c5cfa.PNG)
