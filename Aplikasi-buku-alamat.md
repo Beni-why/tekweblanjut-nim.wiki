@@ -276,7 +276,9 @@ ng build --base-href ./
 ![50](https://user-images.githubusercontent.com/62318591/78795451-3f023a80-79df-11ea-8acb-9bd5e7e53767.PNG)
 
 tambahan :
+
 1.tentunya dalam mebuat aplikasi angular ini banyakl di temukan erorr,namun eror yang terjadi hanya karena tingkat ketelitian yang kurang,seperti pada saat saya memindahkan file rest-api ke dalam folder xampp,ternyata folder tersebut saya letakan di folder xampp yang tidak aktif dan yang terjadi maka keterangan STATUS pada network saat di buka melalui console terlihat erorr,
+
 2.selain itu juga tidak munculnya alert konfirmasi delete pada saat saya klik delete,hal tersebut terjadi karena pada app.component.html pada button delete tidak ada menu klik untuk kode program yang benar aternyata seperti berikut:
             <button mat-menu-item (click)="konfirmasiHapus(item.id)">Delete</button>
 
