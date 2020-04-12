@@ -132,7 +132,7 @@ Setelah itu, memanggil data pada server melalui komponen app.component.ts. Tamba
 Terdapat tiga bagian kode yang harus ditambahkan pada file app.component.ts. Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan. Kode this.getData() akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api yang sudah dibuat pada tahap 4. Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server http://localhost/rest-api/index.php/api/status.
 Jalankan aplikasi Angular dan periksa halaman console pada browser. Fokus pada bagian Network apabila status terlihat "OK" berarti aplikasi angular sudah berjalan dengan baik.
 
-# Menampilkan Data Server
+Menampilkan Data Server
 Pada tahap ini kita akan menampilkan data yang bersumber dari server dan menampilkannya pada aplikasi angular.
 
 Menyediakan Data pada API
@@ -176,12 +176,50 @@ Ketiga, update file app.component.html sehingga seperti pada kode berikut:
 ![35](https://user-images.githubusercontent.com/62318591/78795576-5c370900-79df-11ea-9780-e6f43100e247.PNG)
 
 Kode *ngFor="let item of dataAlamat" yang ada pada tag list-item akan melakukan perulangan sepanjang data dataAlamat yang merupakan hasil dari pembacaan data pada server. Coba lakukan penambahan data pada server, maka secara otomatis data akan tampil pada list yang sudah dibuat.
+
 ![36](https://user-images.githubusercontent.com/62318591/78795579-5ccf9f80-79df-11ea-99fa-fcb49b3dd940.PNG)
 
+Menambahkan Data Baru
+Sekarang kita akan memanfaatkan desain UI dialog tambah data baru untuk menyimpan data ke database.
+Pertama, buka kembali file api.service.ts dan sesuaikan kode sehingga menjadi seperti dibawah ini:
+
 ![37](https://user-images.githubusercontent.com/62318591/78795583-5e00cc80-79df-11ea-913d-2073dfd8a44c.PNG)
+
+Fungsi simpan(data) akan mengirimkan data ke server dengan metode POST. Data tersebut akan diterima oleh aplikasi API Codeigniter melalui fungsi data_post() pada Class Api.php.
+
+Kedua, buka file tambah-alamat.component.ts. Sesuaikan kode terhadap penambahan kode berikut:
+
 ![38](https://user-images.githubusercontent.com/62318591/78795587-5e996300-79df-11ea-825c-302440354070.PNG)
+
+ApiService digunakan untuk mengakses service yang menghubungkan aplikasi Angular dengan API Codeigniter yang terapat pada server. MatDialogRef digunakan untuk menutup dialog setelah data berhasil disimpan oleh fungsi simpan(data).
+
+Parameter data pada fungsi simpan() diperoleh dari trigger tombol yang terdapat pada tambah-alamat.component.html. Parameter data tersebut merupakan objek yang berisi data-data formulir yang diisi oleh pengguna.
+
+Ketiga, buka file tambah-alamat.component.html dan sesuaikan sehigga kode menjadi seperti berikut ini:
+
 ![39](https://user-images.githubusercontent.com/62318591/78795592-5fca9000-79df-11ea-97c7-f495bc2ebe0d.PNG)
+
+Pada contoh ini, kita menggunakan [(ngModel)] untuk mengambil data input. Ada cara lain yakni menggunakan FormBuilder tapi hal itu akan kita gunakan untuk mengelola data dalam bentuk file (akan dibahas dalam cookbook lainnya).
+
+Trigger penyimpanan diletakkan pada tombol pada saat di klik yakni dengan menjalankan fungsi simpan(data).
+
+Keempat, tambahkan modul Form pada app.module.ts. Buka file tersebut dan sesuaikan kode dengan tambahan import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+Membuat List Daftar Alamat Otomatis Diperbarui
+Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu menyimpannya, dialog akan ditutup otomatis oleh perintah this.dialogRef.close(true); yang ada pada langkah ke-2. Tapi setelah dialog tertutup data baru tersebut belum masuk ke daftar alamat. Untuk membuat data secara otomatis diperbarui ketika terdapat pembaruan data, buka file app.component.tsdan tambahkan kode berikut :
+buatAlamat()
+  {
+    const dialogRef = this.dialog.open(TambahAlamatComponent, {
+      width: '450px',      
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      this.getData(); // data diambil lagi dari server saat dialog tertutup
+    });
+  }
+
 ![40](https://user-images.githubusercontent.com/62318591/78795596-60632680-79df-11ea-9792-7eddfcf6e420.PNG)
+
+
 ![41](https://user-images.githubusercontent.com/62318591/78795415-36a9ff80-79df-11ea-801b-600bc5b66375.PNG)
 ![42](https://user-images.githubusercontent.com/62318591/78795421-390c5980-79df-11ea-8e58-db8fb93e09a3.PNG)
 ![43](https://user-images.githubusercontent.com/62318591/78795428-39a4f000-79df-11ea-88df-97cfa5d028b5.PNG)
