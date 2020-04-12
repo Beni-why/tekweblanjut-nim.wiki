@@ -260,6 +260,17 @@ Ketiga, sesuaikan file tambah-alamat.component.ts menjadi seperti di bawah ini:
 Variabel data akan diisi oleh data detail alamat jika nilai variabel itemData bernilai null. Kita juga perlu melakukan modifikasi juga terhadap file app.component.ts untuk fungsi buatAlamat() agar fungsi simpan(data) memiliki dua fungsi yakni menambahkan data baru atau memperbarui data yang sudah ada. Sesuaikan kode pada app.component.ts menjadi seperti berikut ini:
 
 ![47](https://user-images.githubusercontent.com/62318591/78795441-3c9fe080-79df-11ea-9043-6d675f2b938c.PNG)
+
+Menghapus Data
+Untuk menambahkan fungsi penghapusan data, kita perlu untuk melakukan modifikasi pada app.component.ts. Sesuaikan kode sehigga menjadi seperti berikut:
+
 ![48](https://user-images.githubusercontent.com/62318591/78795444-3d387700-79df-11ea-84f8-b3ab61b7e7c2.PNG)
+
+Pastikan perintah hapus pada tombol sudah dilengkapi dengan paramter id data.
+
 ![49](https://user-images.githubusercontent.com/62318591/78795448-3e69a400-79df-11ea-8b5e-dc57143c5cfa.PNG)
+
+Semua fungsi CRUD pada aplikasi Angular sudah tersedia. Tahap terakhir adalah mendistribusikan aplikasi Angular agar dapat dijalankan pada browser. Jalankan perintah berikut ini:
+ng build --base-href ./
+
 ![50](https://user-images.githubusercontent.com/62318591/78795451-3f023a80-79df-11ea-8acb-9bd5e7e53767.PNG)
