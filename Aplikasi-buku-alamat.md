@@ -109,26 +109,73 @@ Keempat, menambahkan fungsi konfirmasi() pada dialog-konfirmasi/dialog-konfirmas
 
 ![25](https://user-images.githubusercontent.com/62318591/78795541-53dece00-79df-11ea-824f-0491b86bf3c4.PNG)
 
+selanjutnya adalah membuat Api mwngunakan codeigniter mewajibkan untuk memiliki aplikasi xampp yang di dalam nya sudah ada apache dan mysql.
+API (Application Programming Interface) ini digunakan untuk media komunikasi antara aplikasi Angular dengan database. Hal ini dilakukan karena Angular tidak dapat berkomunikasi secara langsung dengan SQL database yang ada pada server. API bertugas untuk mengambil, menyimpan, memperbarui, atau menghapus data dari database jika ada permintaan dari aplikasi angular untuk kemudian memberikan respon kepada aplikasi Angular tentang permintaan yang dikirim. (Lihat skema aplikasi pada bagian awal)
+downliad melalu web github https://github.com/faridsurya/restapi_codeigniter3 kemudian ekstraksi fielkemudian pidahkan file ke dalam fokdel htdoc yang berada di folder xampp kemudian remane menjaid rest-api.
+
+Mengatur Koneksi HTTP Angular
+Sekarang kita tinggalkan dulu aplikasi API Codeigniter. Kita akan membuat pengaturan pada aplikasi Angular agar terhubung dengan API Codeigniter. Ikuti langkah berikut untuk melakukan pengaturan koneksi HTTP pada angular.
+
+Pertama, kita perlu untuk memasang modul HTTP pada app.module.ts seperti tampak pada kode berikut:
+
 ![26](https://user-images.githubusercontent.com/62318591/78795542-550ffb00-79df-11ea-8af6-c7cb8f72cbcc.PNG)
+
+Berikutnya adalah membuat api.service.ts dengan menjalankan perintah ng g service api melalui terminal.
+Perintah ng g service api akan menciptakan dua file yaitu api.service.spec.ts dan api.service.ts. Tuliskan kode berikut ini pada file api.service.ts.Selanjutnya adalah membuat fungsi pada api.service.ts.
 
 ![27](https://user-images.githubusercontent.com/62318591/78795545-55a89180-79df-11ea-8588-7f2c14cb6018.PNG)
 
+Setelah itu, memanggil data pada server melalui komponen app.component.ts. Tambahkan kode berikut ini pada file app.component.ts.
+
 ![28](https://user-images.githubusercontent.com/62318591/78795552-56d9be80-79df-11ea-913c-0c5e97189d2a.PNG)
+
+Terdapat tiga bagian kode yang harus ditambahkan pada file app.component.ts. Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan. Kode this.getData() akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api yang sudah dibuat pada tahap 4. Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server http://localhost/rest-api/index.php/api/status.
+Jalankan aplikasi Angular dan periksa halaman console pada browser. Fokus pada bagian Network apabila status terlihat "OK" berarti aplikasi angular sudah berjalan dengan baik.
+
+# Menampilkan Data Server
+Pada tahap ini kita akan menampilkan data yang bersumber dari server dan menampilkannya pada aplikasi angular.
+
+Menyediakan Data pada API
+Kita kembali pada aplikasi API Codeigniter.
+
+Pertama, Membuat Mysql database. Untuk melakukan hal ini, buatlah data dummy pada Mysql database. Buka aplikasi Phpmyadmin melalui browser dengan alamat localhost/phpmyadmin. Buatlah database baru dengan nama buku_alamat.kemudian buat tabel seperti pada gambar berikut kemudian Buatlah data sample dengan mengeksekusi kode sql berikut ini:
+INSERT INTO `alamat` (`id`, `nama`, `hp`, `email`, `alamat`, `kota`, `propinsi`,`kodepos`) VALUES (NULL, 'Hasanuddin', '0868393826', 'hasanudin@gmail.com', 'Jl. Kenangan No. 66 Umbulharjo', 'Yogyakarta', 'DIY','23456');
 
 ![29](https://user-images.githubusercontent.com/62318591/78795557-57725500-79df-11ea-8b64-72f578defd89.PNG)
 
+Setelah itu, kita perlu menyediakan Data pada API Codeigniter agar API yang kita buat dapat membaca data yang tersimpan dalam Mysql database maka perlu dilakukan pengaturan koneksi database pada Codeigniter. Buka file pada application/config/database.php dan isikan buku_alamat pada atribut database sesuai dengan nama database yang sudah kita buat pada langkah pertama.
+
 ![30](https://user-images.githubusercontent.com/62318591/78795558-580aeb80-79df-11ea-8121-f32dddac5781.PNG)
+
+Berikutnya buka file application/controllers/Api.php yang ada pada aplikasi API Codeigniter.
 
 ![31](https://user-images.githubusercontent.com/62318591/78795561-593c1880-79df-11ea-961f-83790b4bdb23.PNG)
 
+Kode diatas merupakan contoh API yang siap kita gunakan. Nama fungsi setelah tanda underscore (_) adalah metode transmisi data via HTTP. Misalnya data_get() maka itu berarti fungsi tersebut dapat diakses melalui url http://localhost/rest-api/index.php/api/data dengan metode GET. Segmen api merupakan nama file pada controller (Api.php) dan segmen data adalah nama fungsi pada class Api. Pola yang sama berlaku untuk metode HTTP POST, PUT, dan DELETE.
+
+
+Menampilkan Data pada Aplikasi Angular
+Pada tahap ini kita akan menampilkan data yang tersedia pada API pada daftar alamat yang sudah kita buat sebelumnya di aplikasi Angular.
+
+Pertama, update file api.service.ts sehingga menjadi seperti kode berikut:
+
 ![32](https://user-images.githubusercontent.com/62318591/78795565-59d4af00-79df-11ea-863b-cf52aff75bfd.PNG)
+
+kedua, Update file app.component.ts.
 
 ![33](https://user-images.githubusercontent.com/62318591/78795566-5a6d4580-79df-11ea-9bbf-2c4134357098.PNG)
 
+Jalankan aplikasi Angular dan periksa apakah data alamat yang disediakan oleh API Codeigniter sudah tesedia dengan memeriksa Network pada Browser.
+
 ![34](https://user-images.githubusercontent.com/62318591/78795572-5b9e7280-79df-11ea-96e1-7611d465020f.PNG)
+
+Gambar di atas adalah respon data yang dihasilkan oleh fungsi getData(). Selanjutnya, kita akan tampilkan hasil tersebut pada User Interface daftar alamat yang sudah dibuat sebelumnya.
+
+Ketiga, update file app.component.html sehingga seperti pada kode berikut:
 
 ![35](https://user-images.githubusercontent.com/62318591/78795576-5c370900-79df-11ea-9780-e6f43100e247.PNG)
 
+Kode *ngFor="let item of dataAlamat" yang ada pada tag list-item akan melakukan perulangan sepanjang data dataAlamat yang merupakan hasil dari pembacaan data pada server. Coba lakukan penambahan data pada server, maka secara otomatis data akan tampil pada list yang sudah dibuat.
 ![36](https://user-images.githubusercontent.com/62318591/78795579-5ccf9f80-79df-11ea-99fa-fcb49b3dd940.PNG)
 
 ![37](https://user-images.githubusercontent.com/62318591/78795583-5e00cc80-79df-11ea-913d-2073dfd8a44c.PNG)
